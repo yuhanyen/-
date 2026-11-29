@@ -1,0 +1,11 @@
+{
+  "_說明": "requires 全部有值才出完整版；缺任一項就用 degrade 的寫法，不放示意級別。",
+  "chapters": [
+    {"id": 2, "title": "屋況與需求", "requires": ["age","area","layout","scope","issues","must_haves"], "degrade": "只列已確認的事實，缺的項目標示「尚未提供」。"},
+    {"id": 3, "title": "預算適配", "requires": ["budget_range","budget_includes","scope","area","age","must_haves"], "degrade": "不給五級判定，只列取捨方向與最影響預算的項目，並寫明「提供預算後可判定」。"},
+    {"id": 4, "title": "用電需求概算", "requires": ["new_appliances","ac_plan"], "degrade": "不計算容量量級，只列出現勘時要核對的用電項目。"},
+    {"id": 5, "title": "風險地圖", "requires": ["age","issues","structure_change","new_appliances"], "degrade": "只列依屋齡與已知資料可確定的風險，其餘標示「資料不足，請現勘確認」。"},
+    {"id": 6, "title": "重大決策（含時程）", "requires": ["scope","move_in_date","site_presence","structure_change"], "degrade": "缺入住時間就不做時程適配；缺到場頻率就並列三種發包方式不給建議。"},
+    {"id": 8, "title": "交接摘要", "requires": ["scope","must_haves","household","style_tags"], "degrade": "照常產出，缺的欄位寫「請於第一次會談確認」。"}
+  ]
+}

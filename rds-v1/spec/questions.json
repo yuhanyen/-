@@ -1,0 +1,30 @@
+{
+  "_說明": "cost：1=點選 2=多選/選圖 3=打字或圈圖。mandatory=安全必問（不受題數上限限制）。trigger 成立才會出現。每題都自動附帶「不知道」→轉現勘、「先跳過」→該章降級顯示。",
+  "questions": [
+    {"id": "Q01", "fills": "scope", "cost": 1, "text": "這次想裝修的範圍是？", "type": "single", "options": ["全室翻新", "局部翻新", "只做單一空間"]},
+    {"id": "Q02", "fills": "wet_relocate", "cost": 1, "text": "廚房和浴室要留在原本的位置嗎？", "type": "single", "options": ["都留原位", "想移動廚房", "想移動浴室", "還沒想好"]},
+    {"id": "Q03", "fills": "budget_range", "cost": 1, "text": "這次工程大概準備多少預算？（選區間即可）", "type": "single", "options": ["100 萬以下", "100–150 萬", "150–200 萬", "200–300 萬", "300–400 萬", "400 萬以上"]},
+    {"id": "Q04", "fills": "budget_includes", "cost": 2, "text": "這個預算有包含下面哪些？", "type": "multi", "options": ["設計費", "家具", "家電", "冷氣", "都不含，純工程"], "trigger": {"field": "budget_range", "known": true}},
+    {"id": "Q05", "fills": "budget_flex", "cost": 1, "text": "如果必要工程超出預算，可以增加嗎？", "type": "single", "options": ["不行", "一成以內", "可以談"], "trigger": {"field": "budget_range", "known": true}},
+    {"id": "Q06", "fills": "must_haves", "cost": 2, "text": "下面哪 3 項是您最不想放棄的？", "type": "multi", "max": 3, "options": ["浴缸", "開放式書房/客廳", "大量收納", "中島或大廚房", "乾濕分離", "指定風格與質感", "隔音/氣密窗", "全室天花與間接照明"]},
+    {"id": "Q07", "fills": "issues", "cost": 2, "mandatory": true, "text": "房子目前有哪些狀況？（可複選）", "type": "multi", "options": ["漏水或漏過水", "壁癌/牆面剝落", "水壓不足", "水有鏽色", "排水有異味", "常跳電", "都沒有/不清楚"]},
+    {"id": "Q08", "fills": "leak_detail", "cost": 2, "mandatory": true, "text": "漏水或壁癌在哪裡？修過了嗎？", "type": "multi", "options": ["靠窗牆面", "天花板", "浴室周邊", "已修過", "沒修過", "不確定修過沒"], "trigger": {"field": "issues", "contains_any": ["漏水或漏過水", "壁癌/牆面剝落"]}},
+    {"id": "Q09", "fills": "structure_change", "cost": 2, "mandatory": true, "text": "有沒有想做下面這些變動？（可複選）", "type": "multi", "options": ["拆除或移動隔間牆", "陽台外推", "更動窗戶位置或大小", "都沒有"]},
+    {"id": "Q10", "fills": "wall_which", "cost": 3, "mandatory": true, "text": "請在平面圖上圈出想拆的牆，並選擇想達到的效果。", "type": "floorplan_mark", "options": ["空間打通", "加大開口", "改玻璃拉門", "還沒想好"], "trigger": {"field": "structure_change", "contains_any": ["拆除或移動隔間牆"]}},
+    {"id": "Q11", "fills": "new_appliances", "cost": 2, "mandatory": true, "text": "打算新增哪些電器？（可複選）", "type": "multi", "options": ["即熱式電熱水器", "烤箱/蒸烤爐", "洗碗機", "浴室暖風機", "IH 爐", "烘衣機", "都沒有"]},
+    {"id": "Q12", "fills": "gas_available", "cost": 1, "text": "家裡有天然氣或瓦斯嗎？", "type": "single", "options": ["有天然氣", "桶裝瓦斯", "沒有"], "trigger": {"field": "new_appliances", "contains_any": ["即熱式電熱水器", "IH 爐"]}},
+    {"id": "Q13", "fills": "ac_plan", "cost": 1, "text": "冷氣打算怎麼處理？", "type": "single", "options": ["全部換分離式", "部分更換", "沿用現有", "還沒想好"]},
+    {"id": "Q14", "fills": "move_in_date", "cost": 1, "text": "希望多久之後入住？", "type": "single", "options": ["3 個月內", "約半年", "半年到一年", "沒有時間壓力"]},
+    {"id": "Q15", "fills": "move_in_flex", "cost": 1, "text": "這個時間可以延後嗎？", "type": "single", "options": ["不能延", "可延 1–2 個月", "可以彈性"], "trigger": {"field": "move_in_date", "in": ["3 個月內", "約半年"]}},
+    {"id": "Q16", "fills": "first_time", "cost": 1, "text": "這是您第一次裝修嗎？", "type": "single", "options": ["是", "不是"]},
+    {"id": "Q17", "fills": "site_presence", "cost": 1, "text": "施工期間，您大概多常能到工地？", "type": "single", "options": ["幾乎每天", "每週一兩次", "很少/無法常去"]},
+    {"id": "Q18", "fills": "household", "cost": 2, "text": "家裡住哪些人、怎麼生活？（可複選）", "type": "multi", "options": ["學齡前小孩", "學齡小孩", "長輩同住", "寵物", "在家工作", "常下廚"]},
+    {"id": "Q19", "fills": "hoa", "cost": 1, "text": "社區有管委會嗎？", "type": "single", "options": ["有", "沒有"]},
+    {"id": "Q20", "fills": "elevator", "cost": 1, "text": "大樓有電梯嗎？", "type": "single", "options": ["有", "沒有"]},
+    {"id": "Q21", "fills": "storage_pref", "cost": 1, "text": "如果預算有限，收納您比較能接受哪一種？", "type": "single", "options": ["訂製櫃少一點，其他用現成家具", "收納優先，其他地方省", "看報價再說"], "trigger": {"field": "must_haves", "contains_any": ["大量收納"]}},
+    {"id": "Q22", "fills": "style_tags", "cost": 2, "text": "從這些圖裡選出喜歡的（至少 3 張）。", "type": "image_pick"},
+    {"id": "Q23", "fills": "age", "cost": 1, "text": "房子屋齡大約幾年？", "type": "single", "options": ["10 年內", "10–20 年", "20–30 年", "30–40 年", "40 年以上"]},
+    {"id": "Q24", "fills": "area", "cost": 1, "text": "室內大約幾坪？", "type": "single", "options": ["15 坪以下", "15–25 坪", "25–35 坪", "35–45 坪", "45 坪以上"]},
+    {"id": "Q99", "fills": "extra_notes", "cost": 3, "always_last": true, "text": "還有什麼想讓設計師知道的？（可不填，也可以用語音）", "type": "text"}
+  ]
+}
